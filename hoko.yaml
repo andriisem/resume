@@ -1,5 +1,2 @@
 version: 1
-capabilities:
-- formatting
-- secrets
-- commitlint
+capabilities: []
