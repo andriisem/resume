@@ -22,12 +22,12 @@ jobs:
         docker run -v $(pwd):/usr/src/app my-pdf-generator
       working-directory: ${{ github.workspace }}
 
-    - name: Commit PDF to Git
+    - name: Commit PDFs to Git
       run: |
         git config user.email "semko.andrey.i@gmail.com"
         git config user.name "Andrii S"
-        git add AndriiSemko.pdf
-        git commit -m "Update PDF"
+        git add AndriiSemko.pdf AndriiSemko-no-contacts.pdf
+        git diff --staged --quiet || git commit -m "Update PDFs"
         git push
       env:
         GIT_AUTHOR_NAME: Andrii S

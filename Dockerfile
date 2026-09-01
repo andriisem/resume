@@ -1,21 +1,13 @@
-# Use an official Python runtime as a parent image
-FROM python:3
+FROM python:3-slim
 
-# Install LaTeX and required packages
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     texlive \
     texlive-xetex \
     && rm -rf /var/lib/apt/lists/*
 
-# Create a directory to work in
 WORKDIR /usr/src/app
 
-# Install required Python packages
-RUN pip install fpdf
+COPY resume.py resume.tex resume.cls fontawesome.sty fontawesomesymbols-*.tex ./
+COPY fonts/ fonts/
 
-# Copy your Python script and LaTeX document into the container
-COPY resume.py .
-COPY resume.tex .
-
-# Run your Python script to compile the LaTeX document
 CMD ["python", "resume.py"]

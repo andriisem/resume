@@ -1,5 +1,11 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{resume}[2015/05/25 An elegant Résumé class]
+
+\newif\ifhidecontacts
+\DeclareOption{hidecontacts}{\hidecontactstrue}
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
+\ProcessOptions\relax
+
 \LoadClass[11pt]{article}
 
 % disable indent globally

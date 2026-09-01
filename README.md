@@ -16,9 +16,27 @@ env:
   GIT_COMMITTER_NAME: Your Name
   GIT_COMMITTER_EMAIL: your.email@example.com
 ```
-4. Modify `resume.py`:
+4. Modify variant names in `resume.py` if needed:
 ```python
-output_pdf_name = 'AndriiSemko'
+VARIANTS = {
+    "full": Variant("AndriiSemko"),
+    "no-contacts": Variant("AndriiSemko-no-contacts", hide_contacts=True),
+}
+```
+
+## PDF variants
+
+Both PDFs are generated from the same `resume.tex`:
+
+- `AndriiSemko.pdf` — full resume with contact details
+- `AndriiSemko-no-contacts.pdf` — same resume without email, phone, LinkedIn, and GitHub
+
+Build locally:
+
+```bash
+python resume.py              # both variants
+python resume.py --variant full
+python resume.py --variant no-contacts
 ```
 
 ## Contact
